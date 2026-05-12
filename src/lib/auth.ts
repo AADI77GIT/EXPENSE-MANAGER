@@ -1,4 +1,4 @@
-import { PrismaAdapter } from "@next-auth/prisma-adapter";
+﻿import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { compare } from "bcryptjs";
 import type { NextAuthOptions } from "next-auth";
 import { getServerSession } from "next-auth";
@@ -25,7 +25,8 @@ export const authOptions: NextAuthOptions = {
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID || "missing-google-client-id",
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "missing-google-client-secret"
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "missing-google-client-secret",
+      allowDangerousEmailAccountLinking: true
     }),
     CredentialsProvider({
       name: "Email and password",
@@ -93,3 +94,4 @@ export async function requireUserId() {
   }
   return user.id;
 }
+

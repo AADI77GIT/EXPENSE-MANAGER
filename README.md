@@ -1,11 +1,12 @@
-# My Expenses
+﻿# My Expenses
 
 A full-stack daily expense tracker built with Next.js 14 App Router, Tailwind CSS, shadcn/ui-style components, NextAuth.js, Prisma, PostgreSQL, and Recharts.
 
 ## Features
 
 - Sign up and log in with email/password.
-- Sign in with Google OAuth through NextAuth.js.
+- Sign in or sign up with Google OAuth through NextAuth.js.
+- Reset forgotten passwords through an emailed secure reset link.
 - Add, edit, delete, filter, and export expenses.
 - Create custom categories with color tags.
 - Set monthly category budgets.
@@ -49,6 +50,8 @@ Open `http://localhost:3000`.
 - `NEXTAUTH_SECRET`: A random secret. Generate one with `openssl rand -base64 32`.
 - `GOOGLE_CLIENT_ID`: Google OAuth client ID.
 - `GOOGLE_CLIENT_SECRET`: Google OAuth client secret.
+- `RESEND_API_KEY`: Resend API key used to send password reset emails.
+- `PASSWORD_RESET_FROM`: Sender address for password reset emails, for example `My Expenses <noreply@yourdomain.com>`.
 
 ## Vercel Deployment
 
@@ -57,7 +60,8 @@ Open `http://localhost:3000`.
 3. Set the project root directory to `MY_EXPENSES` if this repository also contains other apps.
 4. Add the environment variables listed above.
 5. Set `NEXTAUTH_URL` to the production deployment URL.
-6. Run Prisma migrations against the Neon database before using the deployed app:
+6. Add `RESEND_API_KEY` and `PASSWORD_RESET_FROM` if you want forgot-password emails to work in production.
+7. Run Prisma migrations against the Neon database before using the deployed app:
 
 ```bash
 npm run prisma:deploy
@@ -70,4 +74,6 @@ The build script runs `prisma generate && next build`, so Prisma Client is gener
 - Money is stored as PostgreSQL decimal values through Prisma.
 - Default categories are created per user on signup and sign-in.
 - Each route and query uses the authenticated user ID, so users only see their own data.
-- The UI intentionally avoids gradients, glassmorphism, fake testimonials, and landing-page filler.
+- The public auth pages use the Synapse visual system with Aurora and MagicBento effects.
+
+

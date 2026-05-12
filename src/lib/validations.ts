@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 
 const moneySchema = z.coerce
   .number({ invalid_type_error: "Enter a valid amount." })
@@ -8,6 +8,16 @@ const moneySchema = z.coerce
 export const signupSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters."),
   email: z.string().trim().email("Enter a valid email."),
+  password: z.string().min(8, "Password must be at least 8 characters.")
+});
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email("Enter a valid email.")
+});
+
+export const resetPasswordSchema = z.object({
+  email: z.string().trim().email("Enter a valid email."),
+  token: z.string().min(32, "Reset token is invalid."),
   password: z.string().min(8, "Password must be at least 8 characters.")
 });
 
@@ -37,3 +47,4 @@ export const expenseFilterSchema = z.object({
   minAmount: z.coerce.number().positive().optional(),
   maxAmount: z.coerce.number().positive().optional()
 });
+
