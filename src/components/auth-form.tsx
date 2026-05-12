@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
@@ -22,6 +22,8 @@ type AuthFormProps = {
 };
 
 type FormValues = z.infer<typeof signupSchema>;
+
+const fieldClass = "border-white/10 bg-white/[0.06] text-white placeholder:text-neutral-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus-visible:ring-cyan-300/80";
 
 export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
@@ -80,33 +82,32 @@ export function AuthForm({ mode }: AuthFormProps) {
     <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit)}>
       {mode === "signup" ? (
         <div className="space-y-2">
-          <Label htmlFor="name">Name</Label>
-          <Input id="name" autoComplete="name" {...form.register("name")} />
-          {form.formState.errors.name ? <p className="text-sm text-destructive">{form.formState.errors.name.message}</p> : null}
+          <Label className="text-sm font-semibold text-white" htmlFor="name">Name</Label>
+          <Input className={fieldClass} id="name" autoComplete="name" {...form.register("name")} />
+          {form.formState.errors.name ? <p className="text-sm text-red-300">{form.formState.errors.name.message}</p> : null}
         </div>
       ) : null}
       <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" autoComplete="email" {...form.register("email")} />
-        {form.formState.errors.email ? <p className="text-sm text-destructive">{form.formState.errors.email.message}</p> : null}
+        <Label className="text-sm font-semibold text-white" htmlFor="email">Email</Label>
+        <Input className={fieldClass} id="email" type="email" autoComplete="email" {...form.register("email")} />
+        {form.formState.errors.email ? <p className="text-sm text-red-300">{form.formState.errors.email.message}</p> : null}
       </div>
       <div className="space-y-2">
-        <Label htmlFor="password">Password</Label>
+        <Label className="text-sm font-semibold text-white" htmlFor="password">Password</Label>
         <Input
+          className={fieldClass}
           id="password"
           type="password"
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
           {...form.register("password")}
         />
-        {form.formState.errors.password ? (
-          <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
-        ) : null}
+        {form.formState.errors.password ? <p className="text-sm text-red-300">{form.formState.errors.password.message}</p> : null}
       </div>
-      {error ? <p className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}</p> : null}
-      <Button className="w-full" disabled={isSubmitting} type="submit">
+      {error ? <p className="rounded-2xl border border-red-300/20 bg-red-500/10 p-3 text-sm text-red-200">{error}</p> : null}
+      <Button className="synapse-shiny-button h-12 w-full rounded-full bg-transparent text-white hover:bg-transparent" disabled={isSubmitting} type="submit">
         {isSubmitting ? "Working..." : mode === "signup" ? "Create account" : "Log in"}
       </Button>
-      <Button className="w-full" type="button" variant="outline" onClick={() => signIn("google", { callbackUrl: "/dashboard" })}>
+      <Button className="h-12 w-full rounded-full border-white/10 bg-white/[0.03] text-white hover:border-cyan-300/50 hover:bg-white/[0.06] hover:text-cyan-100" type="button" variant="outline" onClick={() => signIn("google", { callbackUrl: "/dashboard" })}>
         Continue with Google
       </Button>
     </form>

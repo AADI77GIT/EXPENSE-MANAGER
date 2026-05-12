@@ -1,21 +1,22 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Suspense } from "react";
 
 import { AuthForm } from "@/components/auth-form";
 
 export default function LoginPage() {
   return (
-    <div className="mx-auto max-w-md">
+    <div>
       <div className="mb-8">
-        <h2 className="text-2xl font-semibold">Log in</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Use Google or your email and password.</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-cyan-200/80">Secure access</p>
+        <h2 className="mt-3 font-serif text-5xl font-normal leading-none tracking-[-0.04em] text-white">Log in</h2>
+        <p className="mt-4 text-sm leading-6 text-neutral-400">Use Google or your email and password.</p>
       </div>
       <Suspense>
         <AuthForm mode="login" />
       </Suspense>
-      <p className="mt-6 text-sm text-muted-foreground">
+      <p className="mt-6 text-sm text-neutral-400">
         New here?{" "}
-        <Link className="font-medium text-primary hover:underline" href="/signup">
+        <Link className="font-semibold text-cyan-200 hover:text-white" href="/signup">
           Create an account
         </Link>
       </p>

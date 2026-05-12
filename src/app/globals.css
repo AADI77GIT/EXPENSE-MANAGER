@@ -1,29 +1,31 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 240 14% 1%;
+    --background: 0 0% 1%;
     --foreground: 0 0% 100%;
-    --card: 220 17% 7%;
+    --card: 0 0% 4%;
     --card-foreground: 0 0% 100%;
-    --popover: 220 17% 7%;
+    --popover: 0 0% 4%;
     --popover-foreground: 0 0% 100%;
-    --primary: 28 94% 54%;
-    --primary-foreground: 0 0% 4%;
-    --secondary: 220 14% 12%;
+    --primary: 258 90% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 7%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 220 14% 12%;
-    --muted-foreground: 215 16% 66%;
-    --accent: 28 94% 54%;
-    --accent-foreground: 0 0% 4%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 188 94% 43%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 28 94% 54%;
-    --radius: 0.5rem;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 258 90% 66%;
+    --radius: 0.75rem;
   }
 
   * {
@@ -32,18 +34,139 @@
 
   html {
     color-scheme: dark;
+    scroll-behavior: smooth;
   }
 
   body {
     @apply min-h-screen bg-background font-sans text-foreground antialiased;
   }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.45);
+    color: white;
+  }
 }
 
 @layer components {
   .void-grid {
-    background-size: 48px 48px;
+    background-size: 56px 56px;
     background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   }
+
+  .synapse-glass {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(10, 10, 10, 0.72);
+    box-shadow: 0 0 24px -16px rgba(139, 92, 246, 0.9);
+    backdrop-filter: blur(18px);
+  }
+
+  .synapse-shimmer {
+    background: linear-gradient(90deg, #a78bfa 0%, #ffffff 38%, #ffffff 62%, #22d3ee 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: synapse-shimmer 5.5s linear infinite;
+  }
+
+  .synapse-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(72px);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: synapse-float 11s ease-in-out infinite;
+  }
+
+  .synapse-shiny-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 1px;
+  }
+
+  .synapse-shiny-button::before {
+    content: "";
+    position: absolute;
+    inset: -90%;
+    z-index: -2;
+    background: conic-gradient(from 0deg, transparent 0%, #8b5cf6 38%, #06b6d4 52%, transparent 65%);
+    animation: synapse-spin 4s linear infinite;
+  }
+
+  .synapse-shiny-button::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: #0a0a0a;
+  }
+
+  .synapse-spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(var(--spotlight-radius, 280px) circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color, rgba(139, 92, 246, 0.16)), transparent 78%);
+    opacity: 0;
+    transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .synapse-bento-card:hover .synapse-spotlight {
+    opacity: 1;
+  }
+
+  .synapse-border-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: radial-gradient(var(--spotlight-radius, 280px) circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(139, 92, 246, 0.85), transparent 42%);
+    opacity: 0;
+    transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .synapse-bento-card:hover .synapse-border-glow {
+    opacity: 1;
+  }
+
+  .synapse-ticker-track {
+    animation: synapse-ticker 40s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .synapse-shimmer,
+    .synapse-orb,
+    .synapse-shiny-button::before,
+    .synapse-ticker-track {
+      animation: none;
+    }
+  }
+}
+
+@keyframes synapse-shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+@keyframes synapse-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes synapse-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes synapse-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
