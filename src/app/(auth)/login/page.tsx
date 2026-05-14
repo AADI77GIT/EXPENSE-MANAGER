@@ -2,8 +2,10 @@
 import { Suspense } from "react";
 
 import { AuthForm } from "@/components/auth-form";
+import { isGoogleAuthConfigured } from "@/lib/auth-config";
 
 export default function LoginPage() {
+  const googleEnabled = isGoogleAuthConfigured();
   return (
     <div>
       <div className="mb-8">
@@ -12,7 +14,7 @@ export default function LoginPage() {
         <p className="mt-4 text-sm leading-6 text-neutral-400">Use Google or your email and password.</p>
       </div>
       <Suspense>
-        <AuthForm mode="login" />
+        <AuthForm googleEnabled={googleEnabled} mode="login" />
       </Suspense>
       <p className="mt-6 text-sm text-neutral-400">
         New here?{" "}

@@ -33,27 +33,35 @@ export default async function ExpensesPage({
   ]);
 
   return (
-    <div className="space-y-5">
-      <header>
-        <h1 className="text-3xl font-semibold tracking-normal">Expenses</h1>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Add spending, correct mistakes, and export filtered rows.</p>
-      </header>
-      <ExpenseManager
-        categories={categories}
-        expenses={expenses.map((expense) => ({
-          id: expense.id,
-          title: expense.title,
-          amount: decimalToNumber(expense.amount),
-          date: expense.date.toISOString(),
-          notes: expense.notes,
-          categoryId: expense.categoryId,
-          category: {
-            id: expense.category.id,
-            name: expense.category.name,
-            color: expense.category.color
-          }
-        }))}
-      />
+    <div className="space-y-10">
+      <div className="synapse-hero-wrap synapse-enter">
+        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan-200/90">Ledger</p>
+        <h1 className="mt-4 max-w-3xl text-5xl font-normal leading-[0.92] tracking-[-0.04em] text-white sm:text-6xl font-serif">
+          Expense <span className="synapse-shimmer">vector</span>
+        </h1>
+        <p className="synapse-enter synapse-enter-delay-1 mt-5 max-w-2xl text-lg font-light leading-relaxed text-neutral-400">
+          Add spending, correct mistakes, and export filtered rows — all inside glass telemetry panels tuned for rapid entry.
+        </p>
+      </div>
+
+      <div className="synapse-enter synapse-enter-delay-2">
+        <ExpenseManager
+          categories={categories}
+          expenses={expenses.map((expense) => ({
+            id: expense.id,
+            title: expense.title,
+            amount: decimalToNumber(expense.amount),
+            date: expense.date.toISOString(),
+            notes: expense.notes,
+            categoryId: expense.categoryId,
+            category: {
+              id: expense.category.id,
+              name: expense.category.name,
+              color: expense.category.color
+            }
+          }))}
+        />
+      </div>
     </div>
   );
 }

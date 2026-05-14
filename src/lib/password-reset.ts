@@ -30,7 +30,9 @@ export async function sendPasswordResetEmail(email: string, resetUrl: string) {
 
   if (!apiKey) {
     if (process.env.NODE_ENV !== "production") {
-      console.info(`Password reset link for ${email}: ${resetUrl}`);
+      console.info(`[password-reset] RESEND_API_KEY missing — link for ${email}: ${resetUrl}`);
+    } else {
+      console.warn("[password-reset] RESEND_API_KEY missing in production — email will not send.");
     }
     return { sent: false };
   }
@@ -60,7 +62,16 @@ export async function sendPasswordResetEmail(email: string, resetUrl: string) {
   });
 
   if (!response.ok) {
-    throw new Error("Could not send password reset email.");
+    let detail = "Could not send password reset email.";
+    try {
+      const errJson: unknown = await response.json();
+      if (errJson && typeof errJson === "object" && "message" in errJson && typeof (errJson as { message: unknown }).message === "string") {
+        detail = (errJson as { message: string }).message;
+      }
+    } catch {
+      /* ignore JSON parse errors */
+    }
+    throw new Error(detail);
   }
 
   return { sent: true };

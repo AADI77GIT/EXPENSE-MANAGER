@@ -12,14 +12,17 @@ type BudgetRow = {
   budget: number;
 };
 
+const panelCard =
+  "synapse-panel rounded-3xl border-white/5 bg-white/[0.02] text-white shadow-[0_0_36px_-22px_rgba(6,182,212,0.35)]";
+
 export function BudgetProgressList({ rows }: { rows: BudgetRow[] }) {
   const budgetedRows = rows.filter((row) => row.budget > 0);
 
   return (
-    <Card>
+    <Card className={panelCard}>
       <CardHeader>
-        <CardTitle>Category budgets</CardTitle>
-        <CardDescription>Orange warnings start at 80%. Red means the budget is over.</CardDescription>
+        <CardTitle className="font-serif text-2xl tracking-[-0.02em] text-white">Category budgets</CardTitle>
+        <CardDescription className="text-neutral-400">Orange warnings start at 80%. Red means the budget is over.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {budgetedRows.length ? (
@@ -30,10 +33,10 @@ export function BudgetProgressList({ rows }: { rows: BudgetRow[] }) {
               <div key={row.id} className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: row.color }} />
-                    <span className="font-medium">{row.name}</span>
+                    <span className="h-3 w-3 rounded-sm shadow-[0_0_12px_rgba(255,255,255,0.35)]" style={{ backgroundColor: row.color }} />
+                    <span className="font-medium text-white">{row.name}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm text-neutral-400">
                     <span>
                       {INR_FORMATTER.format(row.spent)} / {INR_FORMATTER.format(row.budget)}
                     </span>
@@ -45,7 +48,7 @@ export function BudgetProgressList({ rows }: { rows: BudgetRow[] }) {
             );
           })
         ) : (
-          <p className="text-sm leading-6 text-muted-foreground">Set a monthly budget to see category progress here.</p>
+          <p className="text-sm leading-6 text-neutral-400">Set a monthly budget to see category progress here.</p>
         )}
       </CardContent>
     </Card>

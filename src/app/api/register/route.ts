@@ -3,9 +3,20 @@ import { NextResponse } from "next/server";
 
 import { ensureDefaultCategories } from "@/lib/categories";
 import { getPrisma } from "@/lib/prisma";
+import { rateLimit } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/request-ip";
 import { signupSchema } from "@/lib/validations";
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const ipLimit = rateLimit(`register:${ip}`, 10, 60 * 60 * 1000);
+  if (!ipLimit.ok) {
+    return NextResponse.json(
+      { error: "Too many signup attempts from this network. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(ipLimit.retryAfterMs / 1000)) } }
+    );
+  }
+
   const body = await request.json();
   const parsed = signupSchema.safeParse(body);
 

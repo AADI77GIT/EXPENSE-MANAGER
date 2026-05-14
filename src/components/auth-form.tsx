@@ -21,6 +21,7 @@ const loginSchema = z.object({
 
 type AuthFormProps = {
   mode: "login" | "signup";
+  googleEnabled: boolean;
 };
 
 type FormValues = z.infer<typeof signupSchema>;
@@ -28,7 +29,7 @@ type FormValues = z.infer<typeof signupSchema>;
 const fieldClass = "border-white/10 bg-white/[0.06] text-white placeholder:text-neutral-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus-visible:ring-cyan-300/80";
 const passwordFieldClass = `${fieldClass} pr-12`;
 
-export function AuthForm({ mode }: AuthFormProps) {
+export function AuthForm({ mode, googleEnabled }: AuthFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
@@ -128,9 +129,21 @@ export function AuthForm({ mode }: AuthFormProps) {
       <Button className="synapse-shiny-button h-12 w-full rounded-full bg-transparent text-white hover:bg-transparent" disabled={isSubmitting} type="submit">
         {isSubmitting ? "Working..." : mode === "signup" ? "Create account" : "Log in"}
       </Button>
-      <Button className="h-12 w-full rounded-full border-white/10 bg-white/[0.03] text-white hover:border-cyan-300/50 hover:bg-white/[0.06] hover:text-cyan-100" type="button" variant="outline" onClick={() => signIn("google", { callbackUrl: "/dashboard" })}>
+      <Button
+        className="h-12 w-full rounded-full border-white/10 bg-white/[0.03] text-white hover:border-cyan-300/50 hover:bg-white/[0.06] hover:text-cyan-100 disabled:cursor-not-allowed disabled:opacity-40"
+        disabled={!googleEnabled}
+        type="button"
+        variant="outline"
+        onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+      >
         {mode === "signup" ? "Sign up with Google" : "Continue with Google"}
       </Button>
+      {!googleEnabled ? (
+        <p className="text-center text-xs text-neutral-500">
+          Add <span className="font-mono">GOOGLE_CLIENT_ID</span> and <span className="font-mono">GOOGLE_CLIENT_SECRET</span> in{" "}
+          <span className="font-mono">.env</span> (and Vercel) to enable Google sign-in / sign-up.
+        </p>
+      ) : null}
     </form>
   );
 }

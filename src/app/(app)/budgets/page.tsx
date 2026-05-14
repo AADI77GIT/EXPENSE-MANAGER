@@ -25,25 +25,33 @@ export default async function BudgetsPage() {
   ]);
 
   return (
-    <div className="space-y-5">
-      <header>
-        <h1 className="text-3xl font-semibold tracking-normal">Budgets</h1>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Set one monthly limit per category.</p>
-      </header>
-      <BudgetManager
-        categories={categories}
-        month={month}
-        budgets={budgets.map((budget) => ({
-          id: budget.id,
-          month: budget.month,
-          monthlyLimit: decimalToNumber(budget.monthlyLimit),
-          category: {
-            id: budget.category.id,
-            name: budget.category.name,
-            color: budget.category.color
-          }
-        }))}
-      />
+    <div className="space-y-10">
+      <div className="synapse-hero-wrap synapse-enter">
+        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-violet-200/90">Guardrails</p>
+        <h1 className="mt-4 max-w-3xl text-5xl font-normal leading-[0.92] tracking-[-0.04em] text-white sm:text-6xl font-serif">
+          Budget <span className="synapse-shimmer">orbit</span>
+        </h1>
+        <p className="synapse-enter synapse-enter-delay-1 mt-5 max-w-2xl text-lg font-light leading-relaxed text-neutral-400">
+          Set one monthly limit per category. Updates overwrite the same month + category pair so you can iterate quickly.
+        </p>
+      </div>
+
+      <div className="synapse-enter synapse-enter-delay-2">
+        <BudgetManager
+          categories={categories}
+          month={month}
+          budgets={budgets.map((budget) => ({
+            id: budget.id,
+            month: budget.month,
+            monthlyLimit: decimalToNumber(budget.monthlyLimit),
+            category: {
+              id: budget.category.id,
+              name: budget.category.name,
+              color: budget.category.color
+            }
+          }))}
+        />
+      </div>
     </div>
   );
 }

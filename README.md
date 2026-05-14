@@ -76,4 +76,46 @@ The build script runs `prisma generate && next build`, so Prisma Client is gener
 - Each route and query uses the authenticated user ID, so users only see their own data.
 - The public auth pages use the Synapse visual system with Aurora and MagicBento effects.
 
+## Google sign-in / sign-up (local + Vercel)
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create an OAuth **Web application** client.
+2. Add **Authorized JavaScript origins**:
+   - Local: `http://localhost:3000`
+   - Production: `https://YOUR_VERCEL_DOMAIN` (no trailing slash).
+3. Add **Authorized redirect URIs** (must match exactly):
+   - Local: `http://localhost:3000/api/auth/callback/google`
+   - Production: `https://YOUR_VERCEL_DOMAIN/api/auth/callback/google`
+4. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env` locally and in the Vercel project **Environment Variables** (Production + Preview as needed). Redeploy after changing them.
+5. Set `NEXTAUTH_URL` to your public site URL on Vercel (for example `https://YOUR_VERCEL_DOMAIN`). NextAuth is configured with `trustHost: true` for hosted deployments.
+6. The **Sign up with Google** / **Continue with Google** buttons stay disabled until both Google variables are present; Prisma + NextAuth then create the user on first successful OAuth.
+
+## Password reset email (Resend)
+
+Reset mail sends only when `RESEND_API_KEY` is set.
+
+- **Local without a key:** the API logs the reset URL to the server console and returns a **“Open local reset link”** shortcut on the forgot-password page (development only).
+- **Production:** you must set `RESEND_API_KEY` in Vercel. If email still does not arrive:
+  - Confirm the recipient inbox/spam.
+  - Use `PASSWORD_RESET_FROM` that Resend allows: start with `My Expenses <onboarding@resend.dev>` for testing, or verify your own domain in Resend and send from that domain.
+  - Check Vercel function logs for the JSON error returned by Resend (invalid API key, unverified domain, blocked recipient, etc.).
+
+## Security checklist (implemented + recommended)
+
+**Already in this codebase**
+
+- Passwords hashed with bcrypt (cost 12) on register and reset.
+- NextAuth JWT sessions; user id propagated on the session object.
+- Zod validation on API payloads (expenses, budgets, auth flows).
+- Forgot-password responses do not reveal whether an email exists.
+- Forgot-password and registration routes use lightweight sliding-window **rate limits** (per IP / per email on forgot).
+- HTTP security headers via `next.config.mjs` (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+- `trustHost: true` for NextAuth behind Vercel / reverse proxies.
+
+**You should still do**
+
+- Rotate any database credential that was ever committed to git or shared; keep secrets only in `.env` (gitignored) and Vercel env.
+- Use a long random `NEXTAUTH_SECRET` (`openssl rand -base64 32`).
+- In Google Cloud, restrict OAuth consent / test users until the app is verified if you publish broadly.
+- Consider turning off `allowDangerousEmailAccountLinking` in `src/lib/auth.ts` if you do not need Google + email accounts with the same address merged.
+- For stricter abuse protection at scale, replace in-memory rate limits with Redis/Upstash (serverless-friendly).
 

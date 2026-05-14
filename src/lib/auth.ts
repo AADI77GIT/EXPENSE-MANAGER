@@ -15,6 +15,7 @@ const loginSchema = z.object({
 });
 
 export const authOptions: NextAuthOptions = {
+  trustHost: true,
   adapter: PrismaAdapter(getPrisma()),
   session: {
     strategy: "jwt"
@@ -23,11 +24,15 @@ export const authOptions: NextAuthOptions = {
     signIn: "/login"
   },
   providers: [
-    GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID || "missing-google-client-id",
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "missing-google-client-secret",
-      allowDangerousEmailAccountLinking: true
-    }),
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? [
+          GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+            allowDangerousEmailAccountLinking: true
+          })
+        ]
+      : []),
     CredentialsProvider({
       name: "Email and password",
       credentials: {

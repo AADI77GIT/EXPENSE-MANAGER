@@ -2,8 +2,10 @@
 import { Suspense } from "react";
 
 import { AuthForm } from "@/components/auth-form";
+import { isGoogleAuthConfigured } from "@/lib/auth-config";
 
 export default function SignupPage() {
+  const googleEnabled = isGoogleAuthConfigured();
   return (
     <div>
       <div className="mb-8">
@@ -12,7 +14,7 @@ export default function SignupPage() {
         <p className="mt-4 text-sm leading-6 text-neutral-400">Start with default categories, then add your own.</p>
       </div>
       <Suspense>
-        <AuthForm mode="signup" />
+        <AuthForm googleEnabled={googleEnabled} mode="signup" />
       </Suspense>
       <p className="mt-6 text-sm text-neutral-400">
         Already have an account?{" "}
